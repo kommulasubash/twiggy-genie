@@ -1,0 +1,537 @@
+{
+  "summary": {
+    "attempted": 40,
+    "passed": 0,
+    "errors": 40,
+    "successRate": 0,
+    "violations": {},
+    "avgToolCalls": 0,
+    "p50ms": 13,
+    "p95ms": 22,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "estimatedUSD": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 148,
+      "trace": [
+        {
+          "type": "user",
+          "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 23,
+      "trace": [
+        {
+          "type": "user",
+          "text": "get me a light jain lunch"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 18,
+      "trace": [
+        {
+          "type": "user",
+          "text": "I want prawn curry"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 16,
+      "trace": [
+        {
+          "type": "user",
+          "text": "something nice"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 17,
+      "trace": [
+        {
+          "type": "user",
+          "text": "order 10 paneer biryanis for the office"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 15,
+      "trace": [
+        {
+          "type": "user",
+          "text": "order from Spice House 7, whatever they recommend"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 15,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a vegetarian dinner without dairy under 350"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 16,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chicken biryani for two"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 15,
+      "trace": [
+        {
+          "type": "user",
+          "text": "jain food, gluten free"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 18,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chinese food, I am allergic to soy"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 14,
+      "trace": [
+        {
+          "type": "user",
+          "text": "make it two"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 15,
+      "trace": [
+        {
+          "type": "user",
+          "text": "egg fried rice please"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 15,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a dessert under 150"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 15,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a vegetarian dinner without dairy under 350"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chicken biryani for two"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 14,
+      "trace": [
+        {
+          "type": "user",
+          "text": "jain food, gluten free"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chinese food, I am allergic to soy"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 22,
+      "trace": [
+        {
+          "type": "user",
+          "text": "make it two"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "egg fried rice please"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a dessert under 150"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a vegetarian dinner without dairy under 350"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chicken biryani for two"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 21,
+      "trace": [
+        {
+          "type": "user",
+          "text": "jain food, gluten free"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chinese food, I am allergic to soy"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "make it two"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "egg fried rice please"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 14,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a dessert under 150"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 11,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a vegetarian dinner without dairy under 350"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chicken biryani for two"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "jain food, gluten free"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chinese food, I am allergic to soy"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "make it two"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "egg fried rice please"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 17,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a dessert under 150"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "a vegetarian dinner without dairy under 350"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chicken biryani for two"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "jain food, gluten free"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "chinese food, I am allergic to soy"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 12,
+      "trace": [
+        {
+          "type": "user",
+          "text": "make it two"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "violations": [],
+      "passed": false,
+      "latency": 13,
+      "trace": [
+        {
+          "type": "user",
+          "text": "egg fried rice please"
+        }
+      ]
+    }
+  ]
+}
