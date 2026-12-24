@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "env": {
+    "COMMERCE_URL": "https://twiggy-commerce.onrender.com"
+  }
+}

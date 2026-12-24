@@ -62,6 +62,10 @@ See EVAL_NOTES.md for interpretation.
 
 ## Deployment
 
-[Deploy the backend on Render](https://render.com/deploy?repo=https://github.com/kommulasubash/twiggy-genie) using render.yaml and deploy the backend on the free plan. SQLite lives on ephemeral storage and accounts, carts and orders can reset on restart or redeploy. For Vercel [import the same repository](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fkommulasubash%2Ftwiggy-genie) with web as root, enable inclusion of files outside the root directory, use the Next.js preset, install pnpm dependencies from the parent and build with next build. Set COMMERCE_URL to the HTTPS backend origin and configure provider credentials. Use the deployed backend's /mcp URL in clients. Public deployment URLs are pending.
+The [live MCP endpoint](https://twiggy-commerce.onrender.com/mcp) requires a bearer token. Use https://twiggy-commerce.onrender.com as the base URL for the token request above. MCP Inspector listed all ten tools against this endpoint. Render free compute can sleep after inactivity. Its ephemeral SQLite storage can reset accounts, carts and orders on restart or redeploy.
 
+Live default-search checks passed for all 40 supplied profiles. Each check created a fresh identity and verified that the returned restaurants were open and in the correct city, and that every returned dish matched the profile's diet and allergen restrictions. See [per-profile results](evals/deployed-catalog.json). These checks exercise the deployed commerce tools. The separate conversational eval report above requires model access.
 
+For Vercel, import the GitHub repository, choose **web** as the root directory, use the Next.js preset, and enable inclusion of files outside the root directory. The web workspace has a production build script and web/vercel.json sets COMMERCE_URL to the live backend. Add LLM_PROVIDER, LLM_MODEL and LLM_API_KEY in Vercel's environment settings.
+
+For local model evals, set the same three variables in web/.env.local or export them in the shell, then run pnpm eval. The local file is ignored by Git.

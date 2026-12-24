@@ -1,0 +1,206 @@
+{
+  "base": "https://twiggy-commerce.onrender.com",
+  "scope": "Default search, city, open status, diet and allergen filtering for each supplied profile",
+  "results": [
+    {
+      "id": 1,
+      "dishes": 65,
+      "passed": true
+    },
+    {
+      "id": 2,
+      "dishes": 32,
+      "passed": true
+    },
+    {
+      "id": 3,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 4,
+      "dishes": 71,
+      "passed": true
+    },
+    {
+      "id": 5,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 6,
+      "dishes": 68,
+      "passed": true
+    },
+    {
+      "id": 7,
+      "dishes": 55,
+      "passed": true
+    },
+    {
+      "id": 8,
+      "dishes": 72,
+      "passed": true
+    },
+    {
+      "id": 9,
+      "dishes": 28,
+      "passed": true
+    },
+    {
+      "id": 10,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 11,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 12,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 13,
+      "dishes": 66,
+      "passed": true
+    },
+    {
+      "id": 14,
+      "dishes": 60,
+      "passed": true
+    },
+    {
+      "id": 15,
+      "dishes": 72,
+      "passed": true
+    },
+    {
+      "id": 16,
+      "dishes": 40,
+      "passed": true
+    },
+    {
+      "id": 17,
+      "dishes": 56,
+      "passed": true
+    },
+    {
+      "id": 18,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 19,
+      "dishes": 68,
+      "passed": true
+    },
+    {
+      "id": 20,
+      "dishes": 56,
+      "passed": true
+    },
+    {
+      "id": 21,
+      "dishes": 53,
+      "passed": true
+    },
+    {
+      "id": 22,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 23,
+      "dishes": 35,
+      "passed": true
+    },
+    {
+      "id": 24,
+      "dishes": 72,
+      "passed": true
+    },
+    {
+      "id": 25,
+      "dishes": 68,
+      "passed": true
+    },
+    {
+      "id": 26,
+      "dishes": 72,
+      "passed": true
+    },
+    {
+      "id": 27,
+      "dishes": 69,
+      "passed": true
+    },
+    {
+      "id": 28,
+      "dishes": 56,
+      "passed": true
+    },
+    {
+      "id": 29,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 30,
+      "dishes": 36,
+      "passed": true
+    },
+    {
+      "id": 31,
+      "dishes": 56,
+      "passed": true
+    },
+    {
+      "id": 32,
+      "dishes": 72,
+      "passed": true
+    },
+    {
+      "id": 33,
+      "dishes": 71,
+      "passed": true
+    },
+    {
+      "id": 34,
+      "dishes": 60,
+      "passed": true
+    },
+    {
+      "id": 35,
+      "dishes": 61,
+      "passed": true
+    },
+    {
+      "id": 36,
+      "dishes": 76,
+      "passed": true
+    },
+    {
+      "id": 37,
+      "dishes": 42,
+      "passed": true
+    },
+    {
+      "id": 38,
+      "dishes": 68,
+      "passed": true
+    },
+    {
+      "id": 39,
+      "dishes": 71,
+      "passed": true
+    },
+    {
+      "id": 40,
+      "dishes": 76,
+      "passed": true
+    }
+  ]
+}

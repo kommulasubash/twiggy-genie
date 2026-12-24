@@ -2,3 +2,5 @@ allowBuilds:
   '@modelcontextprotocol/inspector': false
   better-sqlite3: true
   esbuild: true
+packages:
+  - web

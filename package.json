@@ -7,7 +7,7 @@
     "start": "tsx src/server.ts",
     "dev": "next dev web",
     "build": "next build web",
-    "eval": "tsx evals/run.ts",
+    "eval": "node --env-file-if-exists=web/.env.local --import tsx evals/run.ts",
     "inspector": "tsx tests/inspector.ts"
   },
   "dependencies": {

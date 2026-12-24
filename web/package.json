@@ -1,0 +1,7 @@
+{
+  "name": "twiggy-genie-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"build":"next build","dev":"next dev","start":"next start"},
+  "dependencies": {"next":"^16.0.0","react":"^19.2.0","react-dom":"^19.2.0"}
+}
