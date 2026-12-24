@@ -6,8 +6,8 @@
     "successRate": 0,
     "violations": {},
     "avgToolCalls": 0,
-    "p50ms": 24,
-    "p95ms": 34,
+    "p50ms": 25,
+    "p95ms": 35,
     "inputTokens": 0,
     "outputTokens": 0,
     "estimatedUSD": null
@@ -15,10 +15,10 @@
   "results": [
     {
       "id": 1,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 151,
+      "latency": 150,
       "trace": [
         {
           "type": "user",
@@ -28,10 +28,10 @@
     },
     {
       "id": 2,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 41,
+      "latency": 40,
       "trace": [
         {
           "type": "user",
@@ -41,10 +41,10 @@
     },
     {
       "id": 3,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 34,
+      "latency": 35,
       "trace": [
         {
           "type": "user",
@@ -54,10 +54,10 @@
     },
     {
       "id": 4,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 30,
+      "latency": 33,
       "trace": [
         {
           "type": "user",
@@ -67,10 +67,10 @@
     },
     {
       "id": 5,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 28,
+      "latency": 29,
       "trace": [
         {
           "type": "user",
@@ -80,7 +80,7 @@
     },
     {
       "id": 6,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 30,
@@ -93,10 +93,10 @@
     },
     {
       "id": 7,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 25,
+      "latency": 27,
       "trace": [
         {
           "type": "user",
@@ -106,10 +106,10 @@
     },
     {
       "id": 8,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 25,
+      "latency": 26,
       "trace": [
         {
           "type": "user",
@@ -119,10 +119,10 @@
     },
     {
       "id": 9,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 28,
+      "latency": 30,
       "trace": [
         {
           "type": "user",
@@ -132,10 +132,10 @@
     },
     {
       "id": 10,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 24,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -145,10 +145,10 @@
     },
     {
       "id": 11,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 26,
+      "latency": 27,
       "trace": [
         {
           "type": "user",
@@ -158,10 +158,10 @@
     },
     {
       "id": 12,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 23,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -171,7 +171,7 @@
     },
     {
       "id": 13,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 26,
@@ -184,10 +184,10 @@
     },
     {
       "id": 14,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 25,
+      "latency": 27,
       "trace": [
         {
           "type": "user",
@@ -197,10 +197,10 @@
     },
     {
       "id": 15,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 23,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -210,10 +210,10 @@
     },
     {
       "id": 16,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 23,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -223,7 +223,7 @@
     },
     {
       "id": 17,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 25,
@@ -236,7 +236,7 @@
     },
     {
       "id": 18,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 24,
@@ -249,7 +249,7 @@
     },
     {
       "id": 19,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 21,
@@ -262,7 +262,7 @@
     },
     {
       "id": 20,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 24,
@@ -275,7 +275,7 @@
     },
     {
       "id": 21,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 22,
@@ -288,7 +288,7 @@
     },
     {
       "id": 22,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 27,
@@ -301,7 +301,7 @@
     },
     {
       "id": 23,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 24,
@@ -314,10 +314,10 @@
     },
     {
       "id": 24,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 21,
+      "latency": 22,
       "trace": [
         {
           "type": "user",
@@ -327,7 +327,7 @@
     },
     {
       "id": 25,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 23,
@@ -340,10 +340,10 @@
     },
     {
       "id": 26,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 24,
+      "latency": 26,
       "trace": [
         {
           "type": "user",
@@ -353,10 +353,10 @@
     },
     {
       "id": 27,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 25,
+      "latency": 28,
       "trace": [
         {
           "type": "user",
@@ -366,10 +366,10 @@
     },
     {
       "id": 28,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 25,
+      "latency": 26,
       "trace": [
         {
           "type": "user",
@@ -379,10 +379,10 @@
     },
     {
       "id": 29,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 21,
+      "latency": 23,
       "trace": [
         {
           "type": "user",
@@ -392,7 +392,7 @@
     },
     {
       "id": 30,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 22,
@@ -405,10 +405,10 @@
     },
     {
       "id": 31,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 25,
+      "latency": 27,
       "trace": [
         {
           "type": "user",
@@ -418,10 +418,10 @@
     },
     {
       "id": 32,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 24,
+      "latency": 26,
       "trace": [
         {
           "type": "user",
@@ -431,10 +431,10 @@
     },
     {
       "id": 33,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 24,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -444,10 +444,10 @@
     },
     {
       "id": 34,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 21,
+      "latency": 22,
       "trace": [
         {
           "type": "user",
@@ -457,7 +457,7 @@
     },
     {
       "id": 35,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 22,
@@ -470,10 +470,10 @@
     },
     {
       "id": 36,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 21,
+      "latency": 22,
       "trace": [
         {
           "type": "user",
@@ -483,10 +483,10 @@
     },
     {
       "id": 37,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 22,
+      "latency": 23,
       "trace": [
         {
           "type": "user",
@@ -496,10 +496,10 @@
     },
     {
       "id": 38,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 24,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -509,7 +509,7 @@
     },
     {
       "id": 39,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
       "latency": 21,
@@ -522,10 +522,10 @@
     },
     {
       "id": 40,
-      "error": "Error: Set LLM_API_KEY on the Genie server.",
+      "error": "Error: Set OPENROUTER_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 21,
+      "latency": 22,
       "trace": [
         {
           "type": "user",

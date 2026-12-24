@@ -85,8 +85,17 @@ export async function turn(
       });
     }
     const provider = process.env.LLM_PROVIDER ?? "gemini",
-      apiKey = process.env.LLM_API_KEY;
-    if (!apiKey) throw Error("Set LLM_API_KEY on the Genie server.");
+      apiKey =
+        provider === "openrouter"
+          ? process.env.OPENROUTER_API_KEY?.trim() ||
+            process.env.LLM_API_KEY?.trim()
+          : process.env.LLM_API_KEY?.trim();
+    if (!apiKey)
+      throw Error(
+        provider === "openrouter"
+          ? "Set OPENROUTER_API_KEY on the Genie server."
+          : "Set LLM_API_KEY on the Genie server.",
+      );
     const modelName = process.env.LLM_MODEL;
     if (!modelName) throw Error("Set LLM_MODEL on the Genie server.");
     const model =

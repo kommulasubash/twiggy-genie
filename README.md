@@ -54,7 +54,7 @@ Run `pnpm test` for unit, REST lifecycle, isolation and MCP adversarial checks. 
 |Completed successfully|0|
 |Provider configuration errors|40|
 |Mean tool calls / intent|0|
-|p50 / p95 time to error|24 / 34 ms|
+|p50 / p95 time to error|25 / 35 ms|
 |Reported input / output tokens|0 / 0|
 |Inference cost estimate|Unavailable|
 
@@ -72,3 +72,4 @@ For Vercel, import the GitHub repository, choose **web** as the root directory, 
 
 For local model evals, set the same three variables in web/.env.local or web.env.local at the repository root, or export them in the shell, then run pnpm eval. The local file is ignored by Git.
 
+Production is configured for OpenRouter model "nvidia/nemotron-3.5-super-vl:free". Set OPENROUTER_API_KEY as a server-side secret in production and in the environment that runs the evals.
