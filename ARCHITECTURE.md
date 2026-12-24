@@ -16,4 +16,5 @@ The model receives the user's conversation, previous order data and MCP schemas.
 
 ## Deployment assumptions
 
-Use a persistent disk and one commerce instance. Multiple backend replicas would require shared order scheduling and pub/sub. Vercel proxies the order event stream subject to the host's request duration. Signup and profile coordinates use decimal degrees. The previous noncancelled order provides the usual suggestion. No optional voice or group-order features were implemented.
+The free demo uses ephemeral SQLite storage and one commerce instance. Restarts can erase all mutable data. A production instance needs persistent storage. Multiple backend replicas would require shared order scheduling and pub/sub. Vercel proxies the order event stream subject to the host's request duration. Signup and profile coordinates use decimal degrees. The previous noncancelled order provides the usual suggestion. No optional voice or group-order features were implemented.
+

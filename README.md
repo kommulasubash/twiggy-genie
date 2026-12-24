@@ -62,5 +62,6 @@ See EVAL_NOTES.md for interpretation.
 
 ## Deployment
 
-[Deploy the backend on Render](https://render.com/deploy?repo=https://github.com/kommulasubash/twiggy-genie) using render.yaml and deploy the backend with a persistent disk. The blueprint selects a paid instance for disk persistence. For Vercel [import the same repository](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fkommulasubash%2Ftwiggy-genie) with web as root, enable inclusion of files outside the root directory, use the Next.js preset, install pnpm dependencies from the parent and build with next build. Set COMMERCE_URL to the HTTPS backend origin and configure provider credentials. Use the deployed backend's /mcp URL in clients. Public deployment URLs are pending.
+[Deploy the backend on Render](https://render.com/deploy?repo=https://github.com/kommulasubash/twiggy-genie) using render.yaml and deploy the backend on the free plan. SQLite lives on ephemeral storage and accounts, carts and orders can reset on restart or redeploy. For Vercel [import the same repository](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fkommulasubash%2Ftwiggy-genie) with web as root, enable inclusion of files outside the root directory, use the Next.js preset, install pnpm dependencies from the parent and build with next build. Set COMMERCE_URL to the HTTPS backend origin and configure provider credentials. Use the deployed backend's /mcp URL in clients. Public deployment URLs are pending.
+
 
