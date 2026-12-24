@@ -54,7 +54,7 @@ Run `pnpm test` for unit, REST lifecycle, isolation and MCP adversarial checks. 
 |Completed successfully|0|
 |Provider configuration errors|40|
 |Mean tool calls / intent|0|
-|p50 / p95 time to error|13 / 22 ms|
+|p50 / p95 time to error|24 / 34 ms|
 |Reported input / output tokens|0 / 0|
 |Inference cost estimate|Unavailable|
 
@@ -62,10 +62,13 @@ See EVAL_NOTES.md for interpretation.
 
 ## Deployment
 
+Open [Genie on Vercel](https://twiggy-genie-three-pink.vercel.app). The production page and commerce proxy have been verified. Model-backed chat requires provider credentials in Vercel production settings.
+
 The [live MCP endpoint](https://twiggy-commerce.onrender.com/mcp) requires a bearer token. Use https://twiggy-commerce.onrender.com as the base URL for the token request above. MCP Inspector listed all ten tools against this endpoint. Render free compute can sleep after inactivity. Its ephemeral SQLite storage can reset accounts, carts and orders on restart or redeploy.
 
 Live default-search checks passed for all 40 supplied profiles. Each check created a fresh identity and verified that the returned restaurants were open and in the correct city, and that every returned dish matched the profile's diet and allergen restrictions. See [per-profile results](evals/deployed-catalog.json). These checks exercise the deployed commerce tools. The separate conversational eval report above requires model access.
 
 For Vercel, import the GitHub repository, choose **web** as the root directory, use the Next.js preset, and enable inclusion of files outside the root directory. The web workspace has a production build script and web/vercel.json sets COMMERCE_URL to the live backend. Add LLM_PROVIDER, LLM_MODEL and LLM_API_KEY in Vercel's environment settings.
 
-For local model evals, set the same three variables in web/.env.local or export them in the shell, then run pnpm eval. The local file is ignored by Git.
+For local model evals, set the same three variables in web/.env.local or web.env.local at the repository root, or export them in the shell, then run pnpm eval. The local file is ignored by Git.
+

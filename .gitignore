@@ -4,3 +4,8 @@ node_modules/
 .env.local
 *.sqlite*
 *.tsbuildinfo
+web.env.local
+web.env.local.*
+.vercel/
+.vercel
+.env*

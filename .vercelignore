@@ -1,0 +1,9 @@
+.env
+.env.*
+**/.env*
+web.env.local*
+*.sqlite*
+.git
+node_modules
+**/node_modules
+**/.next

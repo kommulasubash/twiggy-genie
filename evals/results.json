@@ -6,8 +6,8 @@
     "successRate": 0,
     "violations": {},
     "avgToolCalls": 0,
-    "p50ms": 13,
-    "p95ms": 22,
+    "p50ms": 24,
+    "p95ms": 34,
     "inputTokens": 0,
     "outputTokens": 0,
     "estimatedUSD": null
@@ -18,7 +18,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 148,
+      "latency": 151,
       "trace": [
         {
           "type": "user",
@@ -31,7 +31,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 23,
+      "latency": 41,
       "trace": [
         {
           "type": "user",
@@ -44,7 +44,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 18,
+      "latency": 34,
       "trace": [
         {
           "type": "user",
@@ -57,7 +57,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 16,
+      "latency": 30,
       "trace": [
         {
           "type": "user",
@@ -70,7 +70,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 17,
+      "latency": 28,
       "trace": [
         {
           "type": "user",
@@ -83,7 +83,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 15,
+      "latency": 30,
       "trace": [
         {
           "type": "user",
@@ -96,7 +96,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 15,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -109,7 +109,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 16,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -122,7 +122,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 15,
+      "latency": 28,
       "trace": [
         {
           "type": "user",
@@ -135,7 +135,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 18,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -148,7 +148,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 14,
+      "latency": 26,
       "trace": [
         {
           "type": "user",
@@ -161,7 +161,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 15,
+      "latency": 23,
       "trace": [
         {
           "type": "user",
@@ -174,7 +174,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 15,
+      "latency": 26,
       "trace": [
         {
           "type": "user",
@@ -187,7 +187,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 15,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -200,7 +200,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 23,
       "trace": [
         {
           "type": "user",
@@ -213,7 +213,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 14,
+      "latency": 23,
       "trace": [
         {
           "type": "user",
@@ -226,7 +226,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -239,7 +239,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 22,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -252,7 +252,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 21,
       "trace": [
         {
           "type": "user",
@@ -265,7 +265,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -278,7 +278,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 22,
       "trace": [
         {
           "type": "user",
@@ -291,7 +291,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 27,
       "trace": [
         {
           "type": "user",
@@ -304,7 +304,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 21,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -317,7 +317,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 21,
       "trace": [
         {
           "type": "user",
@@ -330,7 +330,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 23,
       "trace": [
         {
           "type": "user",
@@ -343,7 +343,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -356,7 +356,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 14,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -369,7 +369,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 11,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -382,7 +382,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 21,
       "trace": [
         {
           "type": "user",
@@ -395,7 +395,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 22,
       "trace": [
         {
           "type": "user",
@@ -408,7 +408,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 25,
       "trace": [
         {
           "type": "user",
@@ -421,7 +421,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -434,7 +434,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -447,7 +447,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 17,
+      "latency": 21,
       "trace": [
         {
           "type": "user",
@@ -460,7 +460,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 22,
       "trace": [
         {
           "type": "user",
@@ -473,7 +473,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 21,
       "trace": [
         {
           "type": "user",
@@ -486,7 +486,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 22,
       "trace": [
         {
           "type": "user",
@@ -499,7 +499,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 24,
       "trace": [
         {
           "type": "user",
@@ -512,7 +512,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 12,
+      "latency": 21,
       "trace": [
         {
           "type": "user",
@@ -525,7 +525,7 @@
       "error": "Error: Set LLM_API_KEY on the Genie server.",
       "violations": [],
       "passed": false,
-      "latency": 13,
+      "latency": 21,
       "trace": [
         {
           "type": "user",
