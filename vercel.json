@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "pnpm run build",
+  "outputDirectory": "web/.next",
+  "env": {"COMMERCE_URL":"https://twiggy-commerce.onrender.com"}
+}
