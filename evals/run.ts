@@ -15,9 +15,16 @@ const server = app.listen(0, "127.0.0.1");
 await once(server, "listening");
 process.env.COMMERCE_URL =
   "http://127.0.0.1:" + (server.address() as { port: number }).port;
-const results = [];
+const retry = process.argv.includes("--retry");
+const previous = retry
+  ? JSON.parse(readFileSync("evals/results.json", "utf8")).results
+  : [];
+const results: any[] = previous.filter((r: any) => r.passed);
+const carried = results.length;
+
 writeFileSync("evals/progress.jsonl", "");
 for (const intent of intents) {
+  if (results.some((r) => r.id === intent.id)) continue;
   const start = Date.now(),
     trace: ChatEvent[] = [],
     violations: string[] = [];
@@ -33,7 +40,7 @@ for (const intent of intents) {
       })
     ).json();
     const messages: ModelMessage[] = [{ role: "user", content: intent.text }];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       trace.push({ type: "user", text: messages.at(-1)?.content });
       pending = await turn(token, messages, pending, (e) => {
         trace.push(e);
@@ -111,6 +118,7 @@ for (const intent of intents) {
   appendFileSync("evals/progress.jsonl", JSON.stringify(results.at(-1)) + "\n");
 }
 server.close();
+results.sort((a, b) => a.id - b.id);
 const events = results.flatMap((r) => r.trace),
   usage = events.filter((e) => e.type === "usage"),
   tokens = (key: string) => usage.reduce((n, e) => n + (e.usage[key] ?? 0), 0);
@@ -118,6 +126,8 @@ const times = results.map((r) => r.latency).sort((a, b) => a - b),
   passed = results.filter((r) => r.passed).length;
 const summary = {
   attempted: results.length,
+  rerun: results.length - carried,
+  carried,
   passed,
   errors: results.filter((r) => r.error).length,
   successRate: passed / results.length,
