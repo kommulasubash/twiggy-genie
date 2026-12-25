@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { once } from "node:events";
 import type { ModelMessage } from "ai";
 import { turn, type Pending, type ChatEvent } from "../web/lib/agent.ts";
@@ -16,6 +16,7 @@ await once(server, "listening");
 process.env.COMMERCE_URL =
   "http://127.0.0.1:" + (server.address() as { port: number }).port;
 const results = [];
+writeFileSync("evals/progress.jsonl", "");
 for (const intent of intents) {
   const start = Date.now(),
     trace: ChatEvent[] = [],
@@ -94,6 +95,11 @@ for (const intent of intents) {
   } catch (e) {
     error = String(e);
   }
+  console.log(
+    "Intent",
+    intent.id,
+    error ? "error" : violations.length ? "failed" : "passed",
+  );
   results.push({
     id: intent.id,
     error,
@@ -102,6 +108,7 @@ for (const intent of intents) {
     latency: Date.now() - start,
     trace,
   });
+  appendFileSync("evals/progress.jsonl", JSON.stringify(results.at(-1)) + "\n");
 }
 server.close();
 const events = results.flatMap((r) => r.trace),

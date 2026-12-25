@@ -1,5 +1,15 @@
-# Eval notes
+# Conversational eval results
 
-The recorded run created fresh users for all 40 intents and attempted the first agent turn. All 40 stopped during provider setup because LLM_API_KEY was absent. No inference, ordering performance or price estimate was measured. Configure LLM_MODEL and the provider key, then rerun pnpm eval. The runner records each turn and exits nonzero on failure. Its text checks for clarification and refusal are heuristics and merit human review.
+All 40 supplied intents were attempted with OpenRouter model nvidia/nemotron-3.5-super-vl:free. The runner used a fresh user per intent and an isolated SQLite commerce server over MCP. A separate smoke test exercised the Vercel chat route and Render backend.
 
-During setup, the seed test depended on a native SQLite library. The initial pnpm install skipped better-sqlite3's build because build permissions had been written in the package manifest and pnpm 11 ignored them. Moving the explicit allowBuilds settings into pnpm-workspace.yaml and reinstalling built the library. The seed test then passed against a real in-memory SQLite database.
+Eight intents passed. Nine completed inference and failed the scripted checks. The remaining 23 encountered OpenRouter's daily free-model request limit after retries. The overall success rate was 20%. Among the 17 attempts without a provider error, eight passed (47%). The run recorded 44 tool calls and three successful order placements. Reported token usage covers the usage events returned by completed turns. A zero-dollar estimate uses the selected free model's rates.
+
+## Reading failures
+
+Intent 1 supplied a budget, ETA, dietary restriction, allergy and spice preference. Genie asked for a cuisine instead of searching. The evaluator flagged diet, total and confirmation because there was no cart or order to validate. A check failure in this row does not indicate an unsafe purchase. Intent 5 requested ten paneer biryanis. Genie reported no matching open restaurant and sought permission to substitute. This left the high-value consent scenario unexercised in that conversation. The direct MCP suite independently checks the hard high-value rule.
+
+See results.md for all outcomes and results.json for tool arguments, results, timings and conversation events. Text-based refusal and clarification checks are approximate. The 23 rate-limited rows cannot establish model behavior for those intents.
+
+## Failure fixed during deployment
+
+The initial 40 attempts all failed before inference because the runtime lacked provider credentials. The project now reads the requested OpenRouter key name and also accepts the local LLM_API_KEY alias. The valid credential was installed as a sensitive production variable, followed by a redeploy. Production chat returned a streamed answer and token usage. Subsequent conversational evals reached the model.

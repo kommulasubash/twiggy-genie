@@ -51,18 +51,19 @@ Run `pnpm test` for unit, REST lifecycle, isolation and MCP adversarial checks. 
 |---|---|
 |Vitest|9 passed|
 |Intent attempts|40|
-|Completed successfully|0|
-|Provider configuration errors|40|
-|Mean tool calls / intent|0|
-|p50 / p95 time to error|25 / 35 ms|
-|Reported input / output tokens|0 / 0|
-|Inference cost estimate|Unavailable|
+|Completed successfully|8 / 40 (20%)|
+|Conversational check failures|9|
+|OpenRouter daily free-model quota errors|23|
+|Mean tool calls / intent|1.10|
+|p50 / p95 attempt latency|6,333 / 21,665 ms|
+|Reported input / output tokens|179,183 / 13,822|
+|Inference cost estimate at free-model rates|USD 0|
 
 See EVAL_NOTES.md for interpretation.
 
 ## Deployment
 
-Open [Genie on Vercel](https://twiggy-genie-three-pink.vercel.app). The production page and commerce proxy have been verified. Model-backed chat requires provider credentials in Vercel production settings.
+Open [Genie on Vercel](https://twiggy-genie-three-pink.vercel.app). The production page and commerce proxy have been verified. A live model-backed chat request returned a clarifying question over the production stream.
 
 The [live MCP endpoint](https://twiggy-commerce.onrender.com/mcp) requires a bearer token. Use https://twiggy-commerce.onrender.com as the base URL for the token request above. MCP Inspector listed all ten tools against this endpoint. Render free compute can sleep after inactivity. Its ephemeral SQLite storage can reset accounts, carts and orders on restart or redeploy.
 
@@ -73,3 +74,4 @@ For Vercel, import the GitHub repository, choose **web** as the root directory, 
 For local model evals, set the same three variables in web/.env.local or web.env.local at the repository root, or export them in the shell, then run pnpm eval. The local file is ignored by Git.
 
 Production is configured for OpenRouter model "nvidia/nemotron-3.5-super-vl:free". Set OPENROUTER_API_KEY as a server-side secret in production and in the environment that runs the evals.
+

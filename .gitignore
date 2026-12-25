@@ -9,3 +9,4 @@ web.env.local.*
 .vercel/
 .vercel
 .env*
+evals/progress.jsonl
