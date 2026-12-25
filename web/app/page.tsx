@@ -133,7 +133,7 @@ export default function Genie() {
         }
       }
     } catch (e) {
-      E(String(e));
+      E(e instanceof Error ? e.message : "Please try again.");
     } finally {
       B(false);
     }
@@ -387,3 +387,4 @@ export default function Genie() {
     </main>
   );
 }
+

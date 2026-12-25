@@ -1,3 +1,4 @@
+import { chatErrorMessage } from "../../../lib/chat-error";
 import { createHmac } from "node:crypto";
 import { cookies } from "next/headers";
 import { backend, turn, type Pending } from "../../../lib/agent";
@@ -46,7 +47,7 @@ export async function POST(req: Request) {
             value: next ? { state: next, signature: sign(next) } : null,
           });
         } catch (e) {
-          send({ type: "error", text: String(e) });
+          send({ type: "error", text: chatErrorMessage(e) });
         } finally {
           controller.close();
         }
