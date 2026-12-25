@@ -1,85 +1,336 @@
 @import "tailwindcss";
 :root {
   color-scheme: light;
-  background: #fbf8f0;
-  color: #243c32;
-  font: 16px/1.55 system-ui;
+  --ink: #17382f;
+  --paper: #faf8f1;
+  --line: #d9dfd5;
+  --herb: #dff078;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
 }
 main {
-  max-width: 1060px;
+  width: min(1160px, 92%);
   margin: auto;
-  padding: 5vw;
+  padding-bottom: 3rem;
 }
 header,
 nav,
-form,
-.row {
+.brand,
+.subtotal,
+.composer,
+.suggestions {
   display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
   align-items: center;
 }
 header {
+  height: 88px;
   justify-content: space-between;
-  border-bottom: 1px solid #b8c6b9;
-  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  gap: 0.32em;
+  font:
+    bold clamp(1.25rem, 3vw, 1.8rem) Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.brand i {
+  font-weight: 400;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--herb);
+  border-radius: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  font: 1em system-ui;
+}
+nav {
+  gap: 4px;
+}
+button {
+  cursor: pointer;
+  font-weight: 650;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+nav button,
+.suggestions button {
+  padding: 0.55rem 0.9rem;
+  border-radius: 99px;
+}
+nav button[aria-current] {
+  background: var(--ink);
+  color: white;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #6c8932;
+  outline-offset: 3px;
+}
+.account {
+  margin: clamp(24px, 5vw, 72px) auto;
+  display: grid;
+  grid-template-columns: 1.03fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 15px 50px #24351b09;
+}
+.cover {
+  position: relative;
+  min-height: 520px;
+  isolation: isolate;
+  background: #253e2b;
+}
+.cover img,
+.cover:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.cover:after {
+  content: "";
+  background: linear-gradient(0deg, #101e16f5, transparent 85%);
+  z-index: -1;
+}
+.caption {
+  position: absolute;
+  bottom: 0;
+  padding: 8%;
+  color: white;
+}
+.caption span,
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.caption span {
+  color: var(--herb);
 }
 h1,
 h2 {
   font-family: Georgia, serif;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+.caption h2 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  margin: 0.65rem 0;
+}
+.caption h2 i {
+  font-weight: 400;
+  color: #f1f6c8;
+}
+.caption p {
+  max-width: 29ch;
+  color: #f4f4ec;
+}
+.formpanel {
+  align-self: center;
+  min-width: 0;
+  padding: clamp(24px, 5vw, 70px);
 }
 h1 {
-  font-size: 2.5rem;
+  font-size: clamp(2.3rem, 4vw, 3.6rem);
+  margin: 0.65rem 0 1.8rem;
 }
-h2 {
-  font-size: 1.6rem;
-  margin: 20px 0;
+.eyebrow {
+  color: #586c52;
 }
-button,
+.accountform {
+  display: grid;
+  gap: 1rem;
+}
+.accountform label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
 input,
 select {
-  border: 1px solid #a4b8aa;
-  border-radius: 8px;
-  padding: 8px 12px;
+  width: 100%;
+  min-width: 0;
+  background: #fbfcf9;
+  border: 1px solid #aebbaa;
+  border-radius: 9px;
+  padding: 0.75rem;
+  color: var(--ink);
+  font-size: 1rem;
 }
-button {
-  background: #215741;
+.accountform > button,
+.composer > button {
+  background: var(--ink);
   color: white;
-  cursor: pointer;
+  border-radius: 9px;
+  padding: 0.8rem 1.2rem;
 }
-button:disabled {
-  opacity: 0.55;
+.switch {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
 }
-article,
-aside,
-details {
+.switch button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.profile {
+  display: block;
+  max-width: 760px;
+}
+.profile .accountform {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.profile .accountform > button,
+.profile label:first-child {
+  grid-column: 1/-1;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 2rem;
+  margin: 3rem 0;
+}
+.row section,
+aside {
   background: white;
-  border: 1px solid #d6ded4;
-  border-radius: 12px;
-  padding: 15px;
-  margin: 10px 0;
-}
-section {
-  flex: 2;
-  min-width: 260px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 40px);
+  min-width: 0;
 }
 aside {
-  flex: 1;
-  align-self: flex-start;
+  align-self: start;
+  background: #eff3df;
 }
-pre {
-  white-space: pre-wrap;
+aside h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.suggestions {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.suggestions button {
+  border: 1px solid var(--line);
+  font-size: 0.87rem;
+}
+.composer {
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+.subtotal {
+  justify-content: space-between;
+  border-top: 1px solid #bfc9ac;
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.assistant,
+.user {
+  padding: 1rem;
+  border-radius: 12px;
+  margin: 0.8rem 0;
+  background: #f4f5ec;
+}
+.user {
+  background: #edf4ee;
+  margin-left: 8%;
+}
+article p {
+  white-space: pre-line;
   overflow-wrap: anywhere;
-  max-height: 260px;
-  overflow: auto;
 }
-label {
-  display: grid;
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0;
   font-size: 0.85rem;
 }
-form {
-  margin: 20px 0;
+summary {
+  cursor: pointer;
 }
-p {
-  white-space: pre-line;
+pre {
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+[role="alert"] {
+  background: #fff0e5;
+  color: #84351b;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+@media (max-width: 720px) {
+  header {
+    height: 68px;
+  }
+  nav button {
+    padding: 0.48rem 0.72rem;
+    font-size: 0.85rem;
+  }
+  .account,
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cover {
+    min-height: 205px;
+  }
+  .cover img {
+    object-position: 50% 50%;
+  }
+  .caption {
+    padding: 20px;
+  }
+  .caption h2 {
+    font-size: 2.3rem;
+  }
+  .caption br {
+    display: none;
+  }
+  .caption p {
+    font-size: 0.85rem;
+    max-width: none;
+  }
+  .caption h2 i:before {
+    content: " ";
+  }
+  .formpanel {
+    padding: 26px 21px;
+  }
+  .profile .accountform {
+    grid-template-columns: 1fr;
+  }
+  .row {
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .composer {
+    align-items: stretch;
+  }
+  .composer input {
+    flex: 1;
+    width: 0;
+  }
 }

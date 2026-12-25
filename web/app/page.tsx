@@ -29,9 +29,14 @@ export default function Genie() {
     void load();
     return () => source.current?.close();
   }, []);
+  function navigate(next: string) {
+    E("");
+    S(next);
+  }
   async function account(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     E("");
+    B(true);
     const data: any = Object.fromEntries(new FormData(e.currentTarget));
     if ("allergens" in data)
       data.allergens = data.allergens
@@ -49,10 +54,17 @@ export default function Genie() {
           body: JSON.stringify(data),
         },
       );
-      if (!r.ok) throw Error(await r.text());
+      if (!r.ok)
+        throw Error(
+          r.status === 401
+            ? "Email or password is incorrect."
+            : "Could not save your details. Check the fields and try again.",
+        );
       await load();
     } catch (e) {
-      E(String(e));
+      E(e instanceof Error ? e.message : "Please try again.");
+    } finally {
+      B(false);
     }
   }
   async function chat(e: React.FormEvent) {
@@ -129,11 +141,27 @@ export default function Genie() {
   return (
     <main>
       <header>
-        <h1>Twiggy Genie</h1>
+        <div className="brand">
+          <span className="mark" aria-hidden="true">
+            ✳
+          </span>
+          Twiggy <i>Genie</i>
+        </div>
         <nav>
           {(user ? ["chat", "profile"] : ["login", "signup"]).map((v) => (
-            <button key={v} onClick={() => S(v)}>
-              {v}
+            <button
+              key={v}
+              aria-current={screen === v ? "page" : undefined}
+              onClick={() => navigate(v)}
+            >
+              {
+                {
+                  login: "Sign in",
+                  signup: "Create account",
+                  chat: "Chat",
+                  profile: "Profile",
+                }[v]
+              }
             </button>
           ))}
         </nav>
@@ -142,9 +170,22 @@ export default function Genie() {
       {screen === "chat" ? (
         <div className="row">
           <section>
-            <h2>What sounds good?</h2>
+            <span className="eyebrow">{user?.city} · Meal assistant</span>
+            <h1>What sounds good?</h1>
+            {!messages.length && (
+              <div className="suggestions">
+                {[
+                  "Spicy vegetarian dinner under ₹300",
+                  "Something Jain and gluten-free",
+                ].map((s) => (
+                  <button key={s} onClick={() => I(s)}>
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
             {messages.map((m, i) => (
-              <article key={i}>
+              <article key={i} className={m.role}>
                 <b>{m.role === "user" ? "You" : "Genie"}</b>
                 <p>{m.content}</p>
               </article>
@@ -163,14 +204,16 @@ export default function Genie() {
                 </pre>
               </details>
             ))}
-            <form onSubmit={chat}>
+            <form className="composer" onSubmit={chat}>
               <input
                 aria-label="Message Genie"
                 value={input}
                 onChange={(e) => I(e.target.value)}
                 placeholder="Spicy vegetarian dinner under ₹300"
               />
-              <button disabled={busy}>{busy ? "Working…" : "Send"}</button>
+              <button disabled={busy || !input.trim()}>
+                {busy ? "Working…" : "Send"}
+              </button>
             </form>
           </section>
           <aside>
@@ -182,84 +225,164 @@ export default function Genie() {
                   </p>
                 ))
               : "Your cart is empty."}
+            {!!cart.length && (
+              <p className="subtotal">
+                Subtotal{" "}
+                <strong>
+                  ₹{cart.reduce((n, i) => n + i.qty * i.price, 0)}
+                </strong>
+              </p>
+            )}
           </aside>
         </div>
       ) : (
-        <>
-          <h2>
-            {screen === "profile"
-              ? "Delivery profile"
-              : screen === "login"
-                ? "Welcome back"
-                : "Create your account"}
-          </h2>
-          <form key={screen} onSubmit={account}>
-            {(screen === "login"
-              ? ["email", "password"]
-              : screen === "signup"
-                ? ["name", "email", "password"]
-                : ["address_text", "lat", "lng"]
-            ).map((k) => (
-              <label key={k}>
-                {k}
-                <input
-                  required
-                  name={k}
-                  type={
-                    k === "password"
-                      ? "password"
-                      : k === "email"
-                        ? "email"
-                        : "text"
+        <div className={"account " + (screen === "profile" ? "profile" : "")}>
+          {screen !== "profile" && (
+            <div className="cover">
+              <img
+                src="/dinner.jpg"
+                alt="Indian thali with flatbread, vegetables and curry"
+              />
+              <div className="caption">
+                <span>Food delivery</span>
+                <h2>
+                  What’s for
+                  <br />
+                  <i>dinner?</i>
+                </h2>
+                <p>Find a meal that fits your taste, diet and budget.</p>
+              </div>
+            </div>
+          )}
+          <section className="formpanel">
+            <span className="eyebrow">
+              {screen === "profile" ? "Your preferences" : "Your account"}
+            </span>
+            <h1>
+              {screen === "profile"
+                ? "Delivery profile"
+                : screen === "login"
+                  ? "Welcome back"
+                  : "Create your account"}
+            </h1>
+            <form className="accountform" key={screen} onSubmit={account}>
+              {(screen === "login"
+                ? ["email", "password"]
+                : screen === "signup"
+                  ? ["name", "email", "password"]
+                  : ["address_text", "lat", "lng"]
+              ).map((k) => (
+                <label key={k}>
+                  {
+                    {
+                      email: "Email address",
+                      password: "Password",
+                      name: "Name",
+                      address_text: "Delivery address",
+                      lat: "Latitude",
+                      lng: "Longitude",
+                    }[k]
                   }
-                  defaultValue={user?.[k]}
-                />
-              </label>
-            ))}
-            {screen !== "login" && (
-              <>
-                {Object.entries({
-                  city: [
-                    "Bengaluru",
-                    "Mumbai",
-                    "Delhi",
-                    "Hyderabad",
-                    "Pune",
-                    "Chennai",
-                  ],
-                  diet: ["veg", "jain", "eggetarian", "nonveg"],
-                }).map(([k, options]) => (
-                  <label key={k}>
-                    {k}
-                    <select name={k} defaultValue={user?.[k]}>
-                      {options.map((o) => (
-                        <option key={o}>{o}</option>
-                      ))}
-                    </select>
+                  <input
+                    required
+                    minLength={
+                      k === "password" && screen === "signup" ? 8 : undefined
+                    }
+                    autoComplete={
+                      k === "password"
+                        ? screen === "signup"
+                          ? "new-password"
+                          : "current-password"
+                        : k === "email"
+                          ? "email"
+                          : k === "name"
+                            ? "name"
+                            : undefined
+                    }
+                    name={k}
+                    type={
+                      k === "password"
+                        ? "password"
+                        : k === "email"
+                          ? "email"
+                          : "text"
+                    }
+                    defaultValue={user?.[k]}
+                  />
+                </label>
+              ))}
+              {screen !== "login" && (
+                <>
+                  {Object.entries({
+                    city: [
+                      "Bengaluru",
+                      "Mumbai",
+                      "Delhi",
+                      "Hyderabad",
+                      "Pune",
+                      "Chennai",
+                    ],
+                    diet: ["veg", "jain", "eggetarian", "nonveg"],
+                  }).map(([k, options]) => (
+                    <label key={k}>
+                      {k === "diet" ? "Diet" : "City"}
+                      <select name={k} defaultValue={user?.[k]}>
+                        {options.map((o) => (
+                          <option key={o} value={o}>
+                            {{
+                              veg: "Vegetarian",
+                              nonveg: "Non-vegetarian",
+                              jain: "Jain",
+                              eggetarian: "Eggetarian",
+                            }[o] ?? o}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                  <label>
+                    Allergens, comma separated
+                    <input
+                      name="allergens"
+                      defaultValue={user?.allergens.join(", ")}
+                    />
                   </label>
-                ))}
-                <label>
-                  Allergens, comma separated
-                  <input
-                    name="allergens"
-                    defaultValue={user?.allergens.join(", ")}
-                  />
-                </label>
-                <label>
-                  Budget in rupees
-                  <input
-                    type="number"
-                    name="budget"
-                    defaultValue={user?.budget ?? 500}
-                  />
-                </label>
-              </>
+                  <label>
+                    Budget in rupees
+                    <input
+                      type="number"
+                      name="budget"
+                      defaultValue={user?.budget ?? 500}
+                    />
+                  </label>
+                </>
+              )}
+              <button disabled={busy}>
+                {busy
+                  ? "Saving…"
+                  : screen === "profile"
+                    ? "Save profile"
+                    : screen === "login"
+                      ? "Sign in"
+                      : "Create account"}
+              </button>
+            </form>
+            {screen !== "profile" && (
+              <p className="switch">
+                {screen === "login"
+                  ? "New to Twiggy?"
+                  : "Already have an account?"}{" "}
+                <button
+                  onClick={() =>
+                    navigate(screen === "login" ? "signup" : "login")
+                  }
+                >
+                  {screen === "login" ? "Create an account" : "Sign in"}
+                </button>
+              </p>
             )}
-            <button>
-              {screen === "profile" ? "Save profile" : "Continue"}
-            </button>
-          </form>
-        </>
+          </section>
+        </div>
       )}
     </main>
   );
