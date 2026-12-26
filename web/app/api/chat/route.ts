@@ -2,11 +2,12 @@ import { chatErrorMessage } from "../../../lib/chat-error";
 import { createHmac } from "node:crypto";
 import { cookies } from "next/headers";
 import { backend, turn, type Pending } from "../../../lib/agent";
+export const maxDuration = 120;
 export async function POST(req: Request) {
   const jar = await cookies(),
     token = jar.get("session")?.value;
   if (!token) return new Response("Login required", { status: 401 });
-  const { messages, pending } = await req.json();
+  const { messages, pending, basicMode } = await req.json();
   if (
     !Array.isArray(messages) ||
     messages.length > 100 ||
@@ -41,6 +42,7 @@ export async function POST(req: Request) {
             ],
             verified,
             send,
+            basicMode === true,
           );
           send({
             type: "pending",

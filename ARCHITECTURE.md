@@ -52,3 +52,6 @@ The first meal turn uses structured model output to reduce model requests. The a
 
 The server uses an immediate SQLite transaction to serialize checkout. This makes replay checks straightforward on one instance. Concurrent writers must wait and deploys on ephemeral storage can lose data. A shared transactional database and durable event delivery would support multiple replicas. The cart digest protects integrity, while the client controls the human consent interaction. An external MCP caller can submit an issued ID directly, so an ID alone cannot prove that a person read the preview.
 
+## Model-independent ordering
+
+The server waits up to 25 seconds for initial interpretation and 35 seconds for a streamed model turn. Before any model text or attempted mutation, provider failure can switch the session to a deterministic parser. Users can also select it directly. A partial reply or an attempted state change prevents automatic replay. The browser displays basic mode and keeps it selected for later messages. Confirmation and substitute acceptance run before either interpreter. The model evaluator treats fallback as an unavailable model to keep its scores separate.

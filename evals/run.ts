@@ -47,6 +47,8 @@ for (const intent of intents) {
       trace.push({ type: "user", text: messages.at(-1)?.content });
       pending = await turn(token, messages, pending, (e) => {
         trace.push(e);
+        if (e.type === "mode")
+          throw Error("Basic ordering activated. Model inference unavailable.");
         if (e.type === "text") answer += e.text;
       });
       if (!pending) break;

@@ -334,3 +334,24 @@ pre {
     width: 0;
   }
 }
+.modebar {
+  margin-bottom: 1rem;
+}
+.modebar label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  cursor: pointer;
+}
+.modebar input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--ink);
+}
+.modebar p {
+  padding: 0.7rem;
+  margin-top: 0.5rem;
+  background: #eff3df;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}

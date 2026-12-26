@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+export const maxDuration = 120;
 export async function GET(
   req: Request,
   ctx: { params: Promise<{ path: string[] }> },
@@ -49,3 +50,4 @@ async function proxy(
     },
   });
 }
+

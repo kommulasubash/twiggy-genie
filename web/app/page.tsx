@@ -12,6 +12,7 @@ export default function Genie() {
     [cart, C] = useState<any[]>([]),
     [pending, P] = useState<any>(null),
     [input, I] = useState("");
+  const [basicMode, setBasicMode] = useState(false);
   const source = useRef<EventSource | null>(null);
   async function cartRefresh() {
     const r = await fetch(url + "cart");
@@ -80,7 +81,7 @@ export default function Genie() {
       const r = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: history, pending }),
+        body: JSON.stringify({ messages: history, pending, basicMode }),
       });
       P(null);
       if (!r.ok) throw Error(await r.text());
@@ -94,6 +95,7 @@ export default function Genie() {
         buffer = lines.pop()!;
         for (const line of lines) {
           const ev = JSON.parse(line);
+          if (ev.type === "mode") setBasicMode(true);
           if (ev.type === "error") throw Error(ev.text);
           if (ev.type === "pending") P(ev.value);
           if (ev.type === "text") reply += ev.text;
@@ -172,6 +174,23 @@ export default function Genie() {
           <section>
             <span className="eyebrow">{user?.city} · Meal assistant</span>
             <h1>What sounds good?</h1>
+            <div className="modebar">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={basicMode}
+                  disabled={busy}
+                  onChange={(event) => setBasicMode(event.target.checked)}
+                />{" "}
+                Basic ordering without AI
+              </label>
+              {basicMode && (
+                <p role="status">
+                  Basic mode is active. Your profile filters still apply. Try
+                  “dosa under ₹300”, “make it two”, “preview” or “clear cart”.
+                </p>
+              )}
+            </div>
             {!messages.length && (
               <div className="suggestions">
                 {[
@@ -387,4 +406,3 @@ export default function Genie() {
     </main>
   );
 }
-

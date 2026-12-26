@@ -98,7 +98,7 @@ Run `pnpm test` for unit, REST lifecycle, isolation and MCP adversarial checks. 
 
 |Recorded run|Result|
 |---|---|
-|Vitest|20 passed|
+|Vitest|22 passed|
 |Intent attempts|40|
 |Completed successfully|39 / 40 (97.5%)|
 |Conversational check failures|1|
@@ -124,4 +124,8 @@ For local model evals, set the same three variables in web/.env.local or web.env
 
 Production is configured for OpenRouter model "nvidia/nemotron-3.5-super-vl:free". Set OPENROUTER_API_KEY as a server-side secret in production and in the environment that runs the evals.
 
+
+## Ordering during a model outage
+
+Select **Basic ordering without AI** in chat to use the free rules-based path. Genie also switches to this mode if model access fails before a cart change or streamed reply. It recognizes common dishes, cuisines, quantities, Indian rupee budgets, ETA, spice and dietary filters. Try “spicy vegetarian dinner under ₹300 in 30 minutes, no peanuts”, “make it two”, “preview”, “clear cart” or “track” followed by the order ID. Reply “yes” only after reviewing the preview. Basic mode uses the same authenticated MCP tools, signed offers, extra high-value consent and order tracking. Complex edits and unrecognized exclusions may require a simpler request or a profile update. It still requires Vercel and Render to be reachable.
 
