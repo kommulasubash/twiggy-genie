@@ -146,6 +146,16 @@ export async function turn(
       });
       send({ type: "usage", usage: parsed.totalUsage });
       const plan = requestSchema.parse(parsed.toolCalls[0]?.input);
+      // Preserve an explicit course even when the model extracts only the price.
+      const original = String(messages.at(-1)?.content ?? "");
+      if (
+        plan.kind === "meal" &&
+        /\bdesserts?\b/i.test(original) &&
+        !/\b(no|without|avoid)\s+desserts?\b/i.test(original)
+      ) {
+        plan.cuisine = "Desserts";
+        if (/^desserts?$/i.test(plan.dish ?? "")) delete plan.dish;
+      }
       if (plan.kind === "clarify") {
         send({
           type: "text",

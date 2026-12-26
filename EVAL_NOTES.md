@@ -13,10 +13,15 @@ See results.md for all outcomes and results.json for tool arguments, results, ti
 ## Failure fixed during deployment
 
 The initial 40 attempts all failed before inference because the runtime lacked provider credentials. The project now reads the requested OpenRouter key name and also accepts the local LLM_API_KEY alias. The valid credential was installed as a sensitive production variable, followed by a redeploy. Production chat returned a streamed answer and token usage. Subsequent conversational evals reached the model.
-## Pending selective rerun
+## Selective rerun on December 26
 
-OpenRouter reported its daily free-model quota reset for December 26, 2026 at 00:00 UTC. The published live-model scores above are the baseline. Nine new regression cases exercise meal fulfillment against the real seeded catalog using structured requests, before the live model rerun.
+OpenRouter reported its daily free-model quota reset for December 26, 2026 at 00:00 UTC. The first run above is the baseline. Nine new regression cases exercise meal fulfillment against the real seeded catalog using structured requests, before the live model rerun.
 
 Genie now interprets an initial meal request into constraints and uses the existing MCP tools to search, add and preview. A named item or venue that is unavailable produces a specific alternative. A signed pending offer requires a separate yes before cart mutation. Preview consent and high-value consent still happen afterward. The scripted eval customer can accept the proposed substitute, review the preview, and give both confirmations. Requested budget, delivery time, diet and allergen restrictions still apply to substitutes.
 
-Run pnpm eval:retry to rerun the 32 previously unsuccessful rows. The combined report retains the eight baseline passes and records the counts of retained and rerun rows. Keep the baseline commit for comparisons.
+
+All nine prior failures passed the rerun. Of the 23 previously rate-limited requests, 22 passed and one could not be fulfilled. The combined score is 39/40, including eight passes retained from the original run. The latest targeted pass replaced three of the 32 rerun rows. The JSON summary counts 37 carried rows and three reruns for that last step. Reported cost and latency describe the 40 retained traces. The original results remain in commit 91f3095.
+
+Trace review found two false positives for dessert requests. The model extracted the price but dropped the course, and the original scorer accepted savory items. Genie now preserves the dessert category and the evaluator checks for a dessert venue or an explicitly approved substitute. We retested 20, 27 and 34. The scripted customer accepted an alternative in 20. Intent 34 asks for a dessert under ₹150 in Hyderabad. Even the cheapest eligible item in any category costs ₹184. Genie asked before changing the constraints and placed no order. The evaluator counts an incomplete task and a missing qualifying total.
+
+Use `pnpm eval:retry` to retain passes and attempt outstanding rows. Set EVAL_IDS to a comma-separated list for a targeted retry. A full fresh run uses `pnpm eval`. The scripted user accepts offered alternatives. The score measures the supplied checks and this consent flow, including substitutions, rather than exact original dish availability.

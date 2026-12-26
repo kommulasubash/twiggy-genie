@@ -9,7 +9,8 @@
     "build": "next build web",
     "eval": "node --env-file-if-exists=web/.env.local --env-file-if-exists=web.env.local --import tsx evals/run.ts",
     "inspector": "tsx tests/inspector.ts",
-    "eval:retry": "node --env-file-if-exists=web/.env.local --env-file-if-exists=web.env.local --import tsx evals/run.ts --retry"
+    "eval:retry": "node --env-file-if-exists=web/.env.local --env-file-if-exists=web.env.local --import tsx evals/run.ts --retry",
+    "test-logins": "tsx tests/reviewer.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^2.0.0",

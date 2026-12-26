@@ -20,7 +20,56 @@ flowchart LR
 
 Use Node 24 and pnpm 11. Run `pnpm install --frozen-lockfile`, then `pnpm start` and `pnpm dev` in separate terminals. Open http://localhost:3000. Sign up, set your profile and describe a meal. Genie supports edits, a review step, extra high-value confirmation, a live cart, trace and order tracking.
 
-Set environment variables in the process that runs each command. For Next development you can place web settings in web/.env.local. Backend settings are PORT (4000), DB_PATH (twiggy.sqlite) and STEP_MS (15000). Set COMMERCE_URL on the web server and select LLM_PROVIDER (gemini, groq, openrouter), LLM_MODEL and LLM_API_KEY. Keep credentials server-side. Set INPUT_USD_PER_MILLION and OUTPUT_USD_PER_MILLION to your model's rates when running evals.
+Copy the web settings from [.env.example](.env.example) to web/.env.local. Fill in a model name and provider key. Keep PORT, DB_PATH and STEP_MS in the backend shell. Backend settings are PORT (4000), DB_PATH (twiggy.sqlite) and STEP_MS (15000). Set COMMERCE_URL on the web server and select LLM_PROVIDER (gemini, groq, openrouter), LLM_MODEL and LLM_API_KEY. Keep credentials server-side. Set INPUT_USD_PER_MILLION and OUTPUT_USD_PER_MILLION to your model's rates when running evals.
+
+## Reviewer access and test logins
+
+Open [Genie](https://twiggy-genie-three-pink.vercel.app) in a private window. Select **Create account** and use a unique test email, a password of at least eight characters and a synthetic profile. Email verification is unnecessary. Sign in with the same details from another private window to check session isolation. Use fictional addresses only. Orders are simulated.
+
+For two ready-to-use logins, run the following in PowerShell after installing dependencies. The script creates a Bengaluru vegetarian account with a peanut allergy and a Delhi Jain account with a gluten allergy, verifies both logins, then prints their generated email addresses and passwords to your terminal. Keep the output private. Run it again if the free server has reset.
+
+```powershell
+$env:COMMERCE_URL = 'https://twiggy-commerce.onrender.com'
+pnpm test-logins
+```
+
+For local accounts use http://127.0.0.1:4000 instead. The eval token endpoint below creates a separate bearer-only identity.
+
+## Feature status
+
+| Area | Status |
+|---|---|
+| Account access | Signup, login, address and dietary preferences are live. |
+| Commerce | City search, menus, single-restaurant carts, checkout, cancellation and simulated delivery are implemented. |
+| MCP | Ten tools are available over authenticated Streamable HTTP. |
+| Genie | Structured initial selection, streamed chat, live cart, expandable tool calls, explicit confirmation, alternative approval, last-order context and order events are implemented. |
+| Limitations | OpenRouter free requests have a daily quota. Render can sleep and lose local state. Voice and shared group orders are out of scope for this release. |
+
+## API contract
+
+Use the commerce origin for these paths. Send a bearer token after signup, login or eval-token creation.
+
+| Method | Path |
+|---|---|
+| POST | `/api/auth/signup`, `/api/auth/login`, `/api/eval/token` |
+| GET, PUT | `/api/me` |
+| GET | `/api/me/usual`, `/api/restaurants`, `/api/restaurants/:id/menu` |
+| GET, POST | `/api/cart` |
+| PATCH, DELETE | `/api/cart/:id` (dish ID) |
+| POST | `/api/orders/preview`, `/api/orders`, `/api/orders/:id/cancel` |
+| GET | `/api/orders/:id`, `/api/orders/:id/stream` (SSE) |
+| POST | `/mcp` (Streamable HTTP) |
+
+Required tools are `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order` and `cancel_order`. The two additional tools are `update_cart_item` and `remove_from_cart`.
+
+## AI usage log
+
+| Stage | AI use | Validation |
+|---|---|---|
+| Development | OpenAI Codex implemented the TypeScript service, MCP adapter, Next.js interface, tests and docs from the supplied brief and dataset. | Vitest, production builds, MCP Inspector, private browser checks and deployed API checks. |
+| Runtime | The Vercel AI SDK calls OpenRouter for request interpretation and multi-turn tool selection. The initial meal plan drives a deterministic search and preview sequence. | The shared service validates saved diet, allergens, availability, cart state and confirmations on the server. |
+| Evaluation | Codex reviewed failed traces and implemented constraint handling and explicit substitute approval. Scripted customers accept offered substitutes and answer yes at review. | [Evaluation notes](EVAL_NOTES.md), [outcomes](evals/results.md) and [tool traces](evals/results.json). |
+
 
 ## Connect a client
 
@@ -49,17 +98,17 @@ Run `pnpm test` for unit, REST lifecycle, isolation and MCP adversarial checks. 
 
 |Recorded run|Result|
 |---|---|
-|Vitest|9 passed|
+|Vitest|20 passed|
 |Intent attempts|40|
-|Completed successfully|8 / 40 (20%)|
-|Conversational check failures|9|
-|OpenRouter daily free-model quota errors|23|
-|Mean tool calls / intent|1.10|
-|p50 / p95 attempt latency|6,333 / 21,665 ms|
-|Reported input / output tokens|179,183 / 13,822|
+|Completed successfully|39 / 40 (97.5%)|
+|Conversational check failures|1|
+|OpenRouter daily free-model quota errors|0|
+|Mean tool calls / intent|4.10|
+|p50 / p95 attempt latency|2,893 / 21,665 ms|
+|Reported input / output tokens|112,987 / 12,016|
 |Inference cost estimate at free-model rates|USD 0|
 
-See EVAL_NOTES.md for interpretation.
+The combined report retains eight earlier passes and reruns 32 intents, including three additional dessert checks after a fix. Intent 34 remained incomplete because no eligible item fit the ₹150 ceiling in Hyderabad. See [evaluation notes](EVAL_NOTES.md) for the scoring rules and limitations.
 
 ## Deployment
 
@@ -74,4 +123,5 @@ For Vercel, import the GitHub repository, choose **web** as the root directory, 
 For local model evals, set the same three variables in web/.env.local or web.env.local at the repository root, or export them in the shell, then run pnpm eval. The local file is ignored by Git.
 
 Production is configured for OpenRouter model "nvidia/nemotron-3.5-super-vl:free". Set OPENROUTER_API_KEY as a server-side secret in production and in the environment that runs the evals.
+
 

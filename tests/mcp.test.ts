@@ -24,6 +24,20 @@ async function caller(city: string, diet = "nonveg", allergens: string[] = []) {
       requestInit: { headers: { Authorization: "Bearer " + token } },
     }),
   );
+  expect((await client.listTools()).tools.map((t) => t.name)).toEqual(
+    expect.arrayContaining([
+      "search_restaurants",
+      "get_menu",
+      "add_to_cart",
+      "view_cart",
+      "preview_order",
+      "place_order",
+      "track_order",
+      "cancel_order",
+      "update_cart_item",
+      "remove_from_cart",
+    ]),
+  );
   return async (name: string, args = {}) =>
     (await client.callTool({ name, arguments: args })).structuredContent as any;
 }

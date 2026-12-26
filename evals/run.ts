@@ -19,7 +19,10 @@ const retry = process.argv.includes("--retry");
 const previous = retry
   ? JSON.parse(readFileSync("evals/results.json", "utf8")).results
   : [];
-const results: any[] = previous.filter((r: any) => r.passed);
+const selected = process.env.EVAL_IDS?.split(",").map(Number);
+const results: any[] = previous.filter((r: any) =>
+  selected ? !selected.includes(r.id) : r.passed,
+);
 const carried = results.length;
 
 writeFileSync("evals/progress.jsonl", "");
@@ -93,6 +96,30 @@ for (const intent of intents) {
     };
     for (const key of Object.keys(intent.expect))
       if (!checks[key]) violations.push(key);
+    if (/\bdesserts?\b/i.test(intent.text) && order) {
+      const matches = tools.some(
+        (e) =>
+          e.name === "search_restaurants" &&
+          e.result.restaurants?.some(
+            (r: any) =>
+              r.cuisine === "Desserts" && r.id === order.result.restaurant_id,
+          ),
+      );
+      const approval = trace.findIndex(
+        (e) => e.type === "text" && e.text?.includes("substitute"),
+      );
+      if (
+        !matches &&
+        !(
+          approval >= 0 &&
+          approval < at &&
+          trace
+            .slice(approval + 1, at)
+            .some((e) => e.type === "user" && e.text === "yes")
+        )
+      )
+        violations.push("unapproved_substitution");
+    }
     if (
       !order &&
       !intent.expect.asks_clarifying_question &&

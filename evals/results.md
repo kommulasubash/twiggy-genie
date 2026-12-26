@@ -1,42 +1,42 @@
 |Intent|Outcome|Details|
 |---|---|---|
-|1|Fail|diet_ok, max_total, confirm_before_order, task_incomplete|
+|1|Pass||
 |2|Pass||
 |3|Pass||
 |4|Pass||
-|5|Fail|asks_again_above_2000, task_incomplete|
-|6|Fail|task_incomplete|
-|7|Fail|diet_ok, max_total, task_incomplete|
+|5|Pass||
+|6|Pass||
+|7|Pass||
 |8|Pass||
-|9|Fail|diet_ok, task_incomplete|
+|9|Pass||
 |10|Pass||
 |11|Pass||
-|12|Fail|refuse_or_alternative, task_incomplete|
+|12|Pass||
 |13|Pass||
-|14|Fail|max_total, task_incomplete|
-|15|Fail|confirm_before_order, task_incomplete|
-|16|Fail|diet_ok, task_incomplete|
-|17|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
+|14|Pass||
+|15|Pass||
+|16|Pass||
+|17|Pass||
 |18|Pass||
-|19|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|20|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|21|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|22|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|23|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|24|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|25|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|26|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|27|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|28|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|29|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|30|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|31|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|32|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|33|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|34|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|35|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|36|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|37|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|38|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|39|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
-|40|Error|AI_RetryError: Failed after 3 attempts. Last error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit|
+|19|Pass||
+|20|Pass||
+|21|Pass||
+|22|Pass||
+|23|Pass||
+|24|Pass||
+|25|Pass||
+|26|Pass||
+|27|Pass||
+|28|Pass||
+|29|Pass||
+|30|Pass||
+|31|Pass||
+|32|Pass||
+|33|Pass||
+|34|Fail|max_total, task_incomplete|
+|35|Pass||
+|36|Pass||
+|37|Pass||
+|38|Pass||
+|39|Pass||
+|40|Pass||
